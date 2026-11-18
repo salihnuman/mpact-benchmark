@@ -31,6 +31,7 @@ conda create -n mpact python=3.9
 conda activate mpact
 pip install torch torchvision numpy pillow scikit-learn wandb
 export MPACT_DATA_ROOT=/path/to/data      # used by evaluate_all.py and the scripts
+export WANDB_MODE=disabled               # optional: skip Weights & Biases entirely
 ```
 
 ## Data
@@ -144,6 +145,11 @@ python evaluate_all.py
 
 ## Notes
 
+- Training runs log to [Weights & Biases](https://wandb.ai) by default, which
+  will prompt for a login on first use. Set `WANDB_MODE=disabled` to skip it,
+  or `WANDB_MODE=offline` to log locally without an account. The project name
+  is inherited from the CleanAdapt codebase and is unrelated to the contents of
+  this repository.
 - Results are optionally appended to a Google Sheet. Without `MPACT_SHEET_ID`
   set and a `credentials.json` present, this is skipped and a warning is
   printed; nothing else depends on it.
